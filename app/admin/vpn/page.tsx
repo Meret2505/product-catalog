@@ -1,0 +1,69 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+
+type VpnType = {
+  id: number;
+  name: string;
+  iconUrl: string;
+};
+
+type VpnConfig = {
+  id: number;
+  type: VpnType;
+  fileUrl: string;
+};
+
+export default function AdminVpnPage() {
+  const [vpnConfigs, setVpnConfigs] = useState<VpnConfig[]>([]);
+  const router = useRouter();
+
+  useEffect(() => {
+    fetch("http://localhost:3000/vpn/list")
+      .then((res) => res.json())
+      .then((data) => setVpnConfigs(data));
+  }, []);
+
+  return (
+    <div>
+      <div className="w-full flex justify-between items-center mb-6">
+        <h1 className="text-xl font-bold mb-4">VPN Configurations</h1>
+        <button
+          onClick={() => router.push("/admin/vpn/create")}
+          className="mb-6 bg-blue-600 text-white px-4 py-2 rounded-md transition"
+        >
+          Create New VPN
+        </button>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-4">
+        {vpnConfigs.map((config) => (
+          <div
+            key={config.id}
+            className="border p-4 rounded flex items-center justify-between"
+          >
+            <div>
+              <p className="font-semibold">{config.type.name}</p>
+              <a
+                href={`http://localhost:3000/vpn/download/${config.fileUrl
+                  .split("/")
+                  .pop()}`}
+                className="text-sm text-white bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded transition"
+                download
+                title={`Download ${config.type.name} Config`}
+              >
+                Download Config
+              </a>
+            </div>
+            <img
+              src={`http://localhost:3000${config.type.iconUrl}`}
+              alt={config.type.name}
+              className="w-10 h-10 object-contain"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
