@@ -14,7 +14,7 @@ export default function AdminNewsPage() {
   const [news, setNews] = useState<NewsItem[]>([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/news/list")
+    fetch("https://vpn-backend-5zr0.onrender.com/news/list")
       .then((res) => res.json())
       .then((data) => setNews(data));
   }, []);
@@ -37,14 +37,14 @@ export default function AdminNewsPage() {
             className="border p-4 rounded shadow flex items-center gap-4"
           >
             <img
-              src={`http://localhost:3000${item.imageUrl}`}
+              src={`https://vpn-backend-5zr0.onrender.com${item.imageUrl}`}
               alt={item.title}
               className="w-16 h-16 object-cover rounded"
             />
             <div className="flex-1">
               <h2 className="font-semibold">{item.title}</h2>
               <a
-                href={`http://localhost:3000/news/download/${item.downloadUrl}`}
+                href={`https://vpn-backend-5zr0.onrender.com/news/download/${item.downloadUrl}`}
                 className="text-sm text-blue-600 underline"
                 download
                 title={`Download ${item.title} Config`}

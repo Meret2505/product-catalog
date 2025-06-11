@@ -44,11 +44,14 @@ export default function CreateVpnPage() {
         }
 
         // Step 2: Fetch types with Bearer token
-        const res = await fetch("http://localhost:3000/vpn/types", {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const res = await fetch(
+          "https://vpn-backend-5zr0.onrender.com/vpn/types",
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
 
         if (!res.ok) throw new Error("Failed to fetch types");
 
@@ -125,7 +128,7 @@ export default function CreateVpnPage() {
         configForm.append("files", file);
 
         const configRes = await fetch(
-          "http://localhost:3000/vpn/upload-configs",
+          "https://vpn-backend-5zr0.onrender.com/vpn/upload-configs",
           {
             method: "POST",
             headers: {

@@ -20,7 +20,7 @@ export default function AdminVpnPage() {
   const router = useRouter();
 
   useEffect(() => {
-    fetch("http://localhost:3000/vpn/list")
+    fetch("https://vpn-backend-5zr0.onrender.com/vpn/list")
       .then((res) => res.json())
       .then((data) => setVpnConfigs(data));
   }, []);
@@ -46,7 +46,7 @@ export default function AdminVpnPage() {
             <div>
               <p className="font-semibold">{config.type.name}</p>
               <a
-                href={`http://localhost:3000/vpn/download/${config.fileUrl
+                href={`https://vpn-backend-5zr0.onrender.com/vpn/download/${config.fileUrl
                   .split("/")
                   .pop()}`}
                 className="text-sm text-white bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded transition"
@@ -57,7 +57,7 @@ export default function AdminVpnPage() {
               </a>
             </div>
             <img
-              src={`http://localhost:3000${config.type.iconUrl}`}
+              src={`https://vpn-backend-5zr0.onrender.com${config.type.iconUrl}`}
               alt={config.type.name}
               className="w-10 h-10 object-contain"
             />

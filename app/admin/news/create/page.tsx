@@ -22,7 +22,7 @@ export default function CreateNewsPage() {
     formData.append("image", imageUrl);
     formData.append("downloadUrl", downloadUrl);
 
-    const res = await fetch("http://localhost:3000/news", {
+    const res = await fetch("https://vpn-backend-5zr0.onrender.com/news", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,

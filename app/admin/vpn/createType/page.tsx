@@ -31,13 +31,16 @@ export default function CreateVpnTypePage() {
 
       const token = Cookies.get("token");
 
-      const res = await fetch("http://localhost:3000/vpn/type", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: formData,
-      });
+      const res = await fetch(
+        "https://vpn-backend-5zr0.onrender.com/vpn/type",
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          body: formData,
+        }
+      );
 
       const data = await res.json();
 

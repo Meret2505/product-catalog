@@ -28,17 +28,14 @@ const Footer = () => {
   return (
     <footer className="bg-gray-100 border-t border-gray-200 py-6 text-center text-sm text-gray-600">
       <div className="container mx-auto px-4 space-x-6">
-        <a
-          href="/privacy-policy"
-          className="hover:text-blue-600 hover:underline"
-        >
+        <a href="/privacy" className="hover:text-blue-600 hover:underline">
           Privacy Policy
         </a>
-        <a
-          href="/terms-conditions"
-          className="hover:text-blue-600 hover:underline"
-        >
+        <a href="/terms" className="hover:text-blue-600 hover:underline">
           Terms & Conditions
+        </a>
+        <a href="/contact" className="hover:text-blue-600 hover:underline">
+          Contact Us
         </a>
       </div>
       <p className="mt-3">
