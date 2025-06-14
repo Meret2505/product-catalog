@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import Cookies from "js-cookie";
 
 type VpnType = {
   id: number;
@@ -24,6 +25,34 @@ export default function AdminVpnPage() {
       .then((res) => res.json())
       .then((data) => setVpnConfigs(data));
   }, []);
+
+  const handleDelete = async (id: number) => {
+    const confirmDelete = confirm(
+      "Are you sure you want to delete this config?"
+    );
+    if (!confirmDelete) return;
+    const token = Cookies.get("token");
+    try {
+      const res = await fetch(
+        `https://vpn-backend-5zr0.onrender.com/vpn/config/${id}`,
+        {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!res.ok) throw new Error("Failed to delete config");
+
+      // Remove deleted item from UI
+      setVpnConfigs((prev) => prev.filter((config) => config.id !== id));
+    } catch (err) {
+      alert("Error deleting config");
+      console.error(err);
+    }
+  };
 
   return (
     <div>
@@ -61,6 +90,13 @@ export default function AdminVpnPage() {
               alt={config.type.name}
               className="w-10 h-10 object-contain"
             />
+            <button
+              onClick={() => handleDelete(config.id)}
+              className="text-red-500 hover:text-red-700 text-xl font-bold"
+              aria-label="Delete"
+            >
+              &times;
+            </button>
           </div>
         ))}
       </div>

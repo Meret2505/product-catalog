@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-
+import Cookies from "js-cookie";
 type NewsItem = {
   id: number;
   title: string;
@@ -18,6 +18,31 @@ export default function AdminNewsPage() {
       .then((res) => res.json())
       .then((data) => setNews(data));
   }, []);
+  const handleDelete = async (id: number) => {
+    const confirmDelete = confirm("Are you sure you want to delete this news?");
+    if (!confirmDelete) return;
+    const token = Cookies.get("token");
+    try {
+      const res = await fetch(
+        `https://vpn-backend-5zr0.onrender.com/news/${id}`,
+        {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!res.ok) throw new Error("Failed to delete news");
+
+      // Remove deleted item from state
+      setNews((prev) => prev.filter((item) => item.id !== id));
+    } catch (err) {
+      alert("Error deleting news");
+      console.error(err);
+    }
+  };
 
   return (
     <div>
@@ -52,6 +77,13 @@ export default function AdminNewsPage() {
                 Download
               </a>
             </div>
+            <button
+              onClick={() => handleDelete(item.id)}
+              className=" text-red-500 hover:text-red-700 text-2xl font-bold"
+              aria-label="Delete"
+            >
+              &times;
+            </button>
           </div>
         ))}
       </div>
