@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   authors: [{ name: "VPN & News Hub Team" }],
   viewport: "width=device-width, initial-scale=1",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/favicon.svg",
   },
   openGraph: {
     title: "VPN & News Hub – Download VPN Configs & Read Latest VPN News",
