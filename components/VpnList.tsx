@@ -67,7 +67,7 @@ const VpnList = () => {
         >
           <div className="flex flex-col items-center gap-4 p-4">
             <img
-              src={`https://vpn-backend-5zr0.onrender.com${config.type.iconUrl}`}
+              src={`${config.type.iconUrl}`}
               alt={config.type.name}
               className="w-12 h-12 object-contain"
             />
@@ -77,9 +77,7 @@ const VpnList = () => {
           </div>
           <div className="p-4 pt-0">
             <a
-              href={`https://vpn-backend-5zr0.onrender.com/vpn/download/${config.fileUrl
-                .split("/")
-                .pop()}`}
+              href={`${config.fileUrl.split("/").pop()}`}
               download
               className="w-full inline-block text-center bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md transition"
             >

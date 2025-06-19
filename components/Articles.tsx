@@ -62,7 +62,7 @@ const Articles = () => {
             className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow"
           >
             <img
-              src={`https://vpn-backend-5zr0.onrender.com${item.imageUrl}`}
+              src={`${item.imageUrl}`}
               alt={item.title}
               className="w-full h-40 object-cover"
             />
