@@ -31,6 +31,8 @@ const VpnList = () => {
       });
   }, []);
 
+  console.log("VPN Configs:", vpnConfigs);
+
   if (isLoading) {
     return (
       <section className="container mx-auto px-4 py-10">
@@ -77,7 +79,7 @@ const VpnList = () => {
           </div>
           <div className="p-4 pt-0">
             <a
-              href={`${config.fileUrl.split("/").pop()}`}
+              href={`${config.fileUrl}`}
               download
               className="w-full inline-block text-center bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md transition"
             >
@@ -93,12 +95,13 @@ const VpnList = () => {
         items.push(
           <div
             key={`ad-${adIndex}`}
-            className="bg-white border shadow-md rounded-lg p-4 text-center"
+            className="bg-white rounded-lg shadow-md flex flex-col justify-center items-center p-4 text-center hover:shadow-xl transition-shadow"
           >
-            {/* Placeholder for AdSense */}
-            <p className="text-gray-500 italic">Google AdSense Banner</p>
-            <div className="mt-2 w-full h-60 bg-gray-200 rounded flex items-center justify-center">
-              <span className="text-sm text-gray-400">Ad Unit Placeholder</span>
+            <p className="text-gray-500 italic mb-4">Sponsored</p>
+            <div className="w-full bg-gray-200 rounded flex items-center justify-center">
+              <span className="text-sm text-gray-400 h-full flex items-center justify-center">
+                AdSense Banner Placeholder
+              </span>
             </div>
           </div>
         );

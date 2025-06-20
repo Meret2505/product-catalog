@@ -51,7 +51,7 @@ const Articles = () => {
   }
 
   return (
-    <section className="container mx-auto px-4 py-10">
+    <section className="container mx-auto px-4 py-10" id="article">
       <h2 className="text-3xl font-bold text-purple-700 mb-6 border-b pb-2 border-purple-300">
         Latest Articles
       </h2>

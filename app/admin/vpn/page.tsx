@@ -53,6 +53,7 @@ export default function AdminVpnPage() {
       console.error(err);
     }
   };
+  console.log(vpnConfigs);
 
   return (
     <div>
@@ -75,9 +76,7 @@ export default function AdminVpnPage() {
             <div>
               <p className="font-semibold">{config.type.name}</p>
               <a
-                href={`https://vpn-backend-5zr0.onrender.com/vpn/download/${config.fileUrl
-                  .split("/")
-                  .pop()}`}
+                href={`${config.fileUrl}`}
                 className="text-sm text-white bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded transition"
                 download
                 title={`Download ${config.type.name} Config`}
@@ -86,7 +85,7 @@ export default function AdminVpnPage() {
               </a>
             </div>
             <img
-              src={`https://vpn-backend-5zr0.onrender.com${config.type.iconUrl}`}
+              src={`${config.type.iconUrl}`}
               alt={config.type.name}
               className="w-10 h-10 object-contain"
             />

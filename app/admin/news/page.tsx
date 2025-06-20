@@ -62,16 +62,18 @@ export default function AdminNewsPage() {
             className="border p-4 rounded shadow flex items-center gap-4"
           >
             <img
-              src={`https://vpn-backend-5zr0.onrender.com${item.imageUrl}`}
+              src={`${item.imageUrl}`}
               alt={item.title}
               className="w-16 h-16 object-cover rounded"
             />
             <div className="flex-1">
               <h2 className="font-semibold">{item.title}</h2>
               <a
-                href={`https://vpn-backend-5zr0.onrender.com/news/download/${item.downloadUrl}`}
+                href={`${item.downloadUrl}`}
                 className="text-sm text-blue-600 underline"
                 download
+                target="_blank"
+                rel="noopener noreferrer"
                 title={`Download ${item.title} Config`}
               >
                 Download
