@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
 type NewsItem = {
@@ -114,10 +115,12 @@ const Articles = () => {
             key={`static-article-${item.id}`}
             className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow"
           >
-            <img
+            <Image
               src={item.imageUrl}
               alt={item.title}
               className="w-full h-40 object-cover"
+              width={200}
+              height={200}
             />
             <div className="p-4">
               <h3 className="text-lg font-semibold text-gray-800 mb-3">
