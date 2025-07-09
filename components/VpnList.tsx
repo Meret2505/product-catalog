@@ -1,4 +1,5 @@
 "use client";
+import { getVpnIconComponent } from "@/helpers/getVpnIcon";
 import React, { useEffect, useState } from "react";
 
 type VpnType = {
@@ -14,6 +15,8 @@ type VpnConfig = {
 };
 
 const VpnList = () => {
+  // --- DYNAMIC BACKEND FETCH (commented for AdSense approval) ---
+  /*
   const [vpnConfigs, setVpnConfigs] = useState<VpnConfig[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -32,36 +35,110 @@ const VpnList = () => {
   }, []);
 
   console.log("VPN Configs:", vpnConfigs);
+  */
+  // --- END DYNAMIC BACKEND FETCH ---
 
-  if (isLoading) {
-    return (
-      <section className="container mx-auto px-4 py-10">
-        <h2 className="text-3xl font-bold text-blue-700 mb-6 border-b pb-2 border-blue-300">
-          Available VPNS
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {[...Array(4)].map((_, index) => (
-            <div
-              key={`skeleton-${index}`}
-              className="bg-white rounded-lg shadow-md p-4 animate-pulse"
-            >
-              <div className="w-12 h-12 bg-gray-200 rounded-full mx-auto mb-4"></div>
-              <div className="h-4 bg-gray-200 rounded w-3/4 mx-auto mb-4"></div>
-              <div className="h-10 bg-gray-200 rounded w-full"></div>
-            </div>
-          ))}
-        </div>
-      </section>
-    );
-  }
+  // Static VPN info for AdSense approval
+  const staticVpns = [
+    {
+      id: 1,
+      name: "ExpressVPN",
+      iconUrl: "/vpn-icons/expressvpn.jpg",
+      description:
+        "ExpressVPN is known for its blazing-fast speeds, strong security, and easy-to-use apps. It’s a great choice for streaming, privacy, and bypassing geo-restrictions.",
+      review:
+        "Our tests show ExpressVPN consistently delivers top performance and reliability.",
+    },
+    {
+      id: 2,
+      name: "NordVPN",
+      iconUrl: "/vpn-icons/nordvpn.png",
+      description:
+        "NordVPN offers robust privacy features, a large server network, and affordable plans. It’s ideal for users who value security and anonymity.",
+      review:
+        "NordVPN stands out for its advanced security and user-friendly interface.",
+    },
+    {
+      id: 3,
+      name: "Surfshark",
+      iconUrl: "/vpn-icons/surfshark.jpg",
+      description:
+        "Surfshark allows unlimited devices, making it perfect for families. It’s budget-friendly and offers strong privacy protections.",
+      review:
+        "Surfshark is a great value VPN with impressive features for the price.",
+    },
+    {
+      id: 4,
+      name: "CyberGhost",
+      iconUrl: "/vpn-icons/cyberghost.png",
+      description:
+        "CyberGhost is user-friendly and offers dedicated streaming servers, strong privacy protections, and a large server network for fast, stable connections.",
+      review:
+        "CyberGhost is a top choice for streaming and privacy, especially for beginners.",
+    },
+    {
+      id: 5,
+      name: "Private Internet Access",
+      iconUrl: "/vpn-icons/pia.png",
+      description:
+        "PIA is known for its transparency, customizable security settings, and proven no-logs policy. It’s great for privacy-conscious users and supports streaming and torrenting.",
+      review:
+        "PIA offers advanced features and affordable plans for power users.",
+    },
+    {
+      id: 6,
+      name: "ProtonVPN",
+      iconUrl: "/vpn-icons/protonvpn.png",
+      description:
+        "ProtonVPN is developed by CERN scientists, offers a strong focus on privacy, and has a free plan. It’s open-source and ideal for users who want maximum transparency.",
+      review:
+        "ProtonVPN impresses with its security, open-source apps, and free tier.",
+    },
+  ];
+
+  // Remove isLoading check since only static VPNs are shown
 
   // Render item or ad at interval
   const renderItemsWithAds = () => {
     const items: any[] = [];
-    const AD_INTERVAL = 4; // Show an ad every 4 items
 
+    // Show static VPNs first for AdSense
+    staticVpns.forEach((vpn) => {
+      items.push(
+        <div
+          key={`static-vpn-${vpn.id}`}
+          className="bg-white rounded-lg shadow-md flex flex-col justify-between hover:shadow-xl transition-shadow"
+        >
+          <div className="flex flex-col items-center gap-4 p-4">
+            {/* <img
+              src={vpn.iconUrl}
+              alt={vpn.name}
+              className="w-12 h-12 object-contain"
+            /> */}
+            <div className="flex justify-center">
+              {getVpnIconComponent(vpn.name)}
+            </div>
+            <p className="font-medium text-lg text-blue-800">{vpn.name}</p>
+            <p className="text-gray-600 text-sm mt-2">{vpn.description}</p>
+            <p className="text-gray-500 text-xs italic mt-1">{vpn.review}</p>
+          </div>
+          <div className="p-4 pt-0">
+            <a
+              href={`/vpn-configs/${vpn.name.toLowerCase()}.ovpn`}
+              download
+              className="w-full inline-block text-center bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md transition"
+            >
+              Download Config
+            </a>
+          </div>
+        </div>
+      );
+    });
+
+    // --- DYNAMIC VPN RENDERING (commented for AdSense approval) ---
+    /*
+    // Then show dynamic VPNs from API
     vpnConfigs.forEach((config, index) => {
-      // Push the item
       items.push(
         <div
           key={`vpn-${config.id}`}
@@ -88,25 +165,9 @@ const VpnList = () => {
           </div>
         </div>
       );
-
-      // Insert ad after every AD_INTERVAL items
-      if ((index + 1) % AD_INTERVAL === 0 && index !== vpnConfigs.length - 1) {
-        const adIndex = index / AD_INTERVAL;
-        items.push(
-          <div
-            key={`ad-${adIndex}`}
-            className="bg-white rounded-lg shadow-md flex flex-col justify-center items-center p-4 text-center hover:shadow-xl transition-shadow"
-          >
-            <p className="text-gray-500 italic mb-4">Sponsored</p>
-            <div className="w-full bg-gray-200 rounded flex items-center justify-center">
-              <span className="text-sm text-gray-400 h-full flex items-center justify-center">
-                AdSense Banner Placeholder
-              </span>
-            </div>
-          </div>
-        );
-      }
     });
+    */
+    // --- END DYNAMIC VPN RENDERING ---
 
     return items;
   };

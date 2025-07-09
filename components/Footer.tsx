@@ -34,12 +34,15 @@ const Footer = () => {
         <a href="/terms" className="hover:text-blue-600 hover:underline">
           Terms & Conditions
         </a>
+        <a href="/about" className="hover:text-blue-600 hover:underline">
+          About
+        </a>
         <a href="/contact" className="hover:text-blue-600 hover:underline">
           Contact Us
         </a>
       </div>
       <p className="mt-3">
-        &copy; {new Date().getFullYear()} VPN & News Hub. All rights reserved.
+        &copy; {new Date().getFullYear()} VPN Portal. All rights reserved.
       </p>
     </footer>
   );

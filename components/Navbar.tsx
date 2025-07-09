@@ -9,13 +9,14 @@ export default function Navbar() {
   return (
     <nav className="bg-blue-800 text-white p-4">
       <div className="container mx-auto flex justify-between items-center">
-        <div className="font-bold text-xl">MyVPNSite</div>
+        <div className="font-bold text-xl">VPN Portal</div>
 
         {/* Desktop links */}
         <div className="hidden md:flex space-x-6">
           <Link href="/">Home</Link>
           <Link href="#vpn-list-section">VPN</Link>
           <Link href="#article">Articles</Link>
+          <Link href="/about">About</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/contact">Contact</Link>
@@ -72,6 +73,12 @@ export default function Navbar() {
             className="hover:bg-blue-700 block w-full p-1 rounded-md px-2"
           >
             Articles
+          </Link>
+          <Link
+            href="/about"
+            className="hover:bg-blue-700 block w-full p-1 rounded-md px-2"
+          >
+            About
           </Link>
           <Link
             href="/privacy"
