@@ -48,6 +48,7 @@ const VpnList = () => {
         "ExpressVPN is known for its blazing-fast speeds, strong security, and easy-to-use apps. It’s a great choice for streaming, privacy, and bypassing geo-restrictions.",
       review:
         "Our tests show ExpressVPN consistently delivers top performance and reliability.",
+      configAvailable: false,
     },
     {
       id: 2,
@@ -57,6 +58,7 @@ const VpnList = () => {
         "NordVPN offers robust privacy features, a large server network, and affordable plans. It’s ideal for users who value security and anonymity.",
       review:
         "NordVPN stands out for its advanced security and user-friendly interface.",
+      configAvailable: false,
     },
     {
       id: 3,
@@ -66,6 +68,7 @@ const VpnList = () => {
         "Surfshark allows unlimited devices, making it perfect for families. It’s budget-friendly and offers strong privacy protections.",
       review:
         "Surfshark is a great value VPN with impressive features for the price.",
+      configAvailable: false,
     },
     {
       id: 4,
@@ -75,6 +78,7 @@ const VpnList = () => {
         "CyberGhost is user-friendly and offers dedicated streaming servers, strong privacy protections, and a large server network for fast, stable connections.",
       review:
         "CyberGhost is a top choice for streaming and privacy, especially for beginners.",
+      configAvailable: false,
     },
     {
       id: 5,
@@ -84,6 +88,7 @@ const VpnList = () => {
         "PIA is known for its transparency, customizable security settings, and proven no-logs policy. It’s great for privacy-conscious users and supports streaming and torrenting.",
       review:
         "PIA offers advanced features and affordable plans for power users.",
+      configAvailable: false,
     },
     {
       id: 6,
@@ -93,6 +98,7 @@ const VpnList = () => {
         "ProtonVPN is developed by CERN scientists, offers a strong focus on privacy, and has a free plan. It’s open-source and ideal for users who want maximum transparency.",
       review:
         "ProtonVPN impresses with its security, open-source apps, and free tier.",
+      configAvailable: false,
     },
   ];
 
@@ -123,13 +129,23 @@ const VpnList = () => {
             <p className="text-gray-500 text-xs italic mt-1">{vpn.review}</p>
           </div>
           <div className="p-4 pt-0">
-            <a
-              href={`/vpn-configs/${vpn.name.toLowerCase()}.ovpn`}
-              download
-              className="w-full inline-block text-center bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md transition"
-            >
-              Download Config
-            </a>
+            {vpn.configAvailable ? (
+              <a
+                href={`/vpn-configs/${vpn.name.toLowerCase()}.ovpn`}
+                download
+                className="w-full inline-block text-center bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md transition"
+              >
+                Download Config
+              </a>
+            ) : (
+              <button
+                className="w-full inline-block text-center bg-gray-400 text-white py-2 px-4 rounded-md cursor-not-allowed opacity-70"
+                disabled
+                title="Config coming soon!"
+              >
+                Download Config (Coming Soon)
+              </button>
+            )}
           </div>
         </div>
       );

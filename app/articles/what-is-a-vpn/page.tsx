@@ -45,7 +45,7 @@ export default function WhatIsAVpn() {
             .split("\n")
             .map((para, idx) => (para.trim() ? <p key={idx}>{para}</p> : null))}
         </article>
-        <div className="flex justify-center">
+        {/* <div className="flex justify-center">
           <a
             href="/articles/vpn-basics.pdf"
             download
@@ -53,7 +53,7 @@ export default function WhatIsAVpn() {
           >
             Download This Article (PDF)
           </a>
-        </div>
+        </div> */}
       </div>
     </main>
   );

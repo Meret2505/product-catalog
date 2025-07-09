@@ -55,7 +55,7 @@ export default function VpnVsProxy() {
             .split("\n")
             .map((para, idx) => (para.trim() ? <p key={idx}>{para}</p> : null))}
         </article>
-        <div className="flex justify-center">
+        {/* <div className="flex justify-center">
           <a
             href="/articles/vpn-vs-proxy.pdf"
             download
@@ -63,7 +63,7 @@ export default function VpnVsProxy() {
           >
             Download This Article (PDF)
           </a>
-        </div>
+        </div> */}
       </div>
     </main>
   );

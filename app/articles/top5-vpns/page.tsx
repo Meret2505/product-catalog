@@ -41,7 +41,7 @@ export default function Top5Vpns() {
             .split("\n")
             .map((para, idx) => (para.trim() ? <p key={idx}>{para}</p> : null))}
         </article>
-        <div className="flex justify-center">
+        {/* <div className="flex justify-center">
           <a
             href="/articles/top5-vpns.pdf"
             download
@@ -49,7 +49,7 @@ export default function Top5Vpns() {
           >
             Download This Article (PDF)
           </a>
-        </div>
+        </div> */}
       </div>
     </main>
   );

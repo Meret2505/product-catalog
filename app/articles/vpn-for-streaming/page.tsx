@@ -52,7 +52,7 @@ export default function VpnForStreaming() {
             .split("\n")
             .map((para, idx) => (para.trim() ? <p key={idx}>{para}</p> : null))}
         </article>
-        <div className="flex justify-center">
+        {/* <div className="flex justify-center">
           <a
             href="/articles/vpn-for-streaming.pdf"
             download
@@ -60,7 +60,7 @@ export default function VpnForStreaming() {
           >
             Download This Article (PDF)
           </a>
-        </div>
+        </div> */}
       </div>
     </main>
   );
