@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://vpn-portal-alpha.vercel.app/</loc>
+  </url>
+  <url>
+    <loc>https://vpn-portal-alpha.vercel.app/about</loc>
+  </url>
+  <url>
+    <loc>https://vpn-portal-alpha.vercel.app/privacy</loc>
+  </url>
+  <url>
+    <loc>https://vpn-portal-alpha.vercel.app/terms</loc>
+  </url>
+  <url>
+    <loc>https://vpn-portal-alpha.vercel.app/contact</loc>
+  </url>
+  <url>
+    <loc>https://vpn-portal-alpha.vercel.app/articles/what-is-a-vpn</loc>
+  </url>
+  <url>
+    <loc>https://vpn-portal-alpha.vercel.app/articles/choose-vpn</loc>
+  </url>
+  <url>
+    <loc>https://vpn-portal-alpha.vercel.app/articles/top5-vpns</loc>
+  </url>
+  <url>
+    <loc>https://vpn-portal-alpha.vercel.app/articles/vpn-vs-proxy</loc>
+  </url>
+  <url>
+    <loc>https://vpn-portal-alpha.vercel.app/articles/vpn-for-streaming</loc>
+  </url>
+</urlset> 
