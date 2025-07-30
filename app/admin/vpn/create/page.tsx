@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Cookies from "js-cookie";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+
 export default function CreateVpnPage() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -14,19 +15,21 @@ export default function CreateVpnPage() {
 
   // Existing types
   const [vpnTypes, setVpnTypes] = useState<
-    Array<{ id: string; name: string; iconUrl: string | null }>
+    Array<{ id: string; name: string; icon_url: string | null }>
   >([]);
 
-  // Form state
+  // Form state - updated to include description
   const [configs, setConfigs] = useState<
     Array<{
       file: File | null;
       typeId: string | null;
+      description: string; // Added description field
     }>
   >([
     {
       file: null,
       typeId: null,
+      description: "", // Initialize with empty string
     },
   ]);
 
@@ -44,14 +47,11 @@ export default function CreateVpnPage() {
         }
 
         // Step 2: Fetch types with Bearer token
-        const res = await fetch(
-          "https://vpn-backend-5zr0.onrender.com/vpn/types",
-          {
-            headers: {
-              Authorization: `Bearer ${accessToken}`,
-            },
-          }
-        );
+        const res = await fetch("/api/vpn/types", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
 
         if (!res.ok) throw new Error("Failed to fetch types");
 
@@ -80,6 +80,7 @@ export default function CreateVpnPage() {
       {
         file: null,
         typeId: vpnTypes[0]?.id || null,
+        description: "", // Initialize with empty description
       },
     ]);
   };
@@ -110,7 +111,7 @@ export default function CreateVpnPage() {
       const token = Cookies.get("token");
 
       for (const [index, config] of configs.entries()) {
-        const { file, typeId } = config;
+        const { file, typeId, description } = config;
 
         if (!file) {
           throw new Error(
@@ -122,21 +123,19 @@ export default function CreateVpnPage() {
           throw new Error(`Please select a type for entry #${index + 1}`);
         }
 
-        // Upload config file
+        // Upload config file with description
         const configForm = new FormData();
         configForm.append("typeId", typeId);
         configForm.append("files", file);
+        configForm.append("descriptions", description); // Add description to form data
 
-        const configRes = await fetch(
-          "https://vpn-backend-5zr0.onrender.com/vpn/upload-configs",
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-            body: configForm,
-          }
-        );
+        const configRes = await fetch("/api/vpn/upload-configs", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          body: configForm,
+        });
 
         const configData = await configRes.json();
 
@@ -159,6 +158,7 @@ export default function CreateVpnPage() {
       setLoading(false);
     }
   };
+  console.log(vpnTypes);
 
   return (
     <div className="min-h-screen py-8 px-4 bg-gray-50">
@@ -206,10 +206,26 @@ export default function CreateVpnPage() {
               >
                 {vpnTypes.map((type) => (
                   <option key={type.id} value={type.id}>
-                    {type.name} ({type.iconUrl ? "has icon" : "no icon"})
+                    {type.name}
                   </option>
                 ))}
               </select>
+            </div>
+
+            {/* Description Field - NEW */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Description (Optional)
+              </label>
+              <textarea
+                value={config.description}
+                onChange={(e) =>
+                  handleInputChange(index, "description", e.target.value)
+                }
+                placeholder="Enter a description for this VPN config..."
+                rows={3}
+                className="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-vertical"
+              />
             </div>
 
             {/* Config File Upload */}

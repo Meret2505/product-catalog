@@ -50,9 +50,9 @@ export const ProtonVpnIcon = () => (
 
 export const getVpnIconComponent = (vpnName: string) => {
   switch (vpnName.toLowerCase()) {
-    case "expressvpn":
+    case "wireguard":
       return <ExpressVpnIcon />;
-    case "nordvpn":
+    case "npvtunnel":
       return <NordVpnIcon />;
     case "surfshark":
       return <SurfsharkIcon />;
