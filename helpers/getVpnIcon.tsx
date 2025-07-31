@@ -48,6 +48,21 @@ export const ProtonVpnIcon = () => (
   </svg>
 );
 
+export const NpvTunnelIcon = () => (
+  <svg viewBox="0 0 100 100" className="w-12 h-12">
+    <rect width="100" height="100" rx="15" fill="#E64A19" />
+    <path d="M30 35L50 35L65 50L50 65L30 65L45 50Z" fill="white" />
+  </svg>
+);
+
+export const InvizibleProIcon = () => (
+  <svg viewBox="0 0 100 100" className="w-12 h-12">
+    <rect width="100" height="100" rx="15" fill="#7B68EE" />
+    <circle cx="50" cy="50" r="25" fill="white" opacity="0.3" />
+    <circle cx="50" cy="50" r="10" fill="white" />
+  </svg>
+);
+
 export const getVpnIconComponent = (vpnName: string) => {
   switch (vpnName.toLowerCase()) {
     case "wireguard":
@@ -62,6 +77,10 @@ export const getVpnIconComponent = (vpnName: string) => {
       return <PIAIcon />;
     case "protonvpn":
       return <ProtonVpnIcon />;
+    case "npv tunnel":
+      return <NpvTunnelIcon />;
+    case "invizible pro: tor & firewall":
+      return <InvizibleProIcon />;
     default:
       return <div className="w-12 h-12 bg-gray-200 rounded-full" />;
   }
