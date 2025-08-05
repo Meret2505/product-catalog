@@ -94,7 +94,10 @@ export default function PrivacyPolicy() {
       <p className="mb-4">
         If you have any questions about this policy, you can contact us at:{" "}
         <br />
-        ✉️ <strong>vpnnewshub@gmail.com</strong>
+        ✉️{" "}
+        <a href="https://t.me/vpnportalalpha_support">
+          @vpnportalalpha_support
+        </a>
       </p>
     </div>
   );

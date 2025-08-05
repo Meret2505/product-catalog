@@ -11,7 +11,9 @@ const Contact = () => {
       </p>
 
       <p className="text-center text-blue-600 underline text-lg">
-        <a href="mailto:jumayewmeret9@gmail.com">jumayewmeret9@gmail.com</a>
+        <a href="https://t.me/vpnportalalpha_support">
+          @vpnportalalpha_support
+        </a>
       </p>
 
       <p className="mt-8 text-center text-gray-500 text-sm">

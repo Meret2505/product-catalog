@@ -64,11 +64,8 @@ const TermsConditions = () => {
       <h2 className="text-2xl font-semibold mt-6 mb-3">6. Contact Us</h2>
       <p className="mb-4">
         If you have any questions about these Terms, please contact us at{" "}
-        <a
-          href="mailto:support@vpnnews.example"
-          className="text-blue-600 underline"
-        >
-          jumayewmeret9@gmail.com
+        <a href="https://t.me/vpnportalalpha_support">
+          @vpnportalalpha_support
         </a>
         .
       </p>
