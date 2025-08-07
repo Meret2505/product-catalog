@@ -11,6 +11,7 @@ export async function POST(request: NextRequest) {
 
     const formData = await request.formData();
     const name = formData.get("name") as string;
+    const description = formData.get("description") as string; // Add description field
     const icon = formData.get("icon") as File | null;
 
     if (!name) {
@@ -42,10 +43,16 @@ export async function POST(request: NextRequest) {
         .data.publicUrl;
     }
 
-    // Insert into Supabase database
+    // Insert into Supabase database with description
     const { data, error } = await supabase
       .from("vpn_types")
-      .insert([{ name, icon_url: iconUrl }])
+      .insert([
+        {
+          name,
+          icon_url: iconUrl,
+          description: description || null, // Add description to insert
+        },
+      ])
       .select()
       .single();
 
@@ -71,7 +78,7 @@ export async function GET() {
   try {
     const { data, error } = await supabase
       .from("vpn_types")
-      .select("*")
+      .select("*") // This will now include the description field
       .order("created_at", { ascending: false })
       .limit(15);
 

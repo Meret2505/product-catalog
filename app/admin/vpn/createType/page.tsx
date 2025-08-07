@@ -1,11 +1,12 @@
+// Example Create Type Form Component (you'll need to add this to your existing create type page)
+
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Cookies from "js-cookie";
+
 export default function CreateVpnTypePage() {
-  const [name, setName] = useState("");
-  const [icon, setIcon] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [notification, setNotification] = useState<{
     message: string;
@@ -16,21 +17,13 @@ export default function CreateVpnTypePage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) {
-      setNotification({ message: "Type name is required", type: "error" });
-      return;
-    }
-
     setLoading(true);
     setNotification(null);
 
+    const formData = new FormData(e.target as HTMLFormElement);
+    const token = Cookies.get("token");
+
     try {
-      const formData = new FormData();
-      formData.append("name", name.trim());
-      if (icon) formData.append("icon", icon);
-
-      const token = Cookies.get("token");
-
       const res = await fetch("/api/vpn/types", {
         method: "POST",
         headers: {
@@ -42,25 +35,20 @@ export default function CreateVpnTypePage() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message || "Failed to create VPN type");
+        throw new Error(data.error || "Failed to create VPN type");
       }
 
       setNotification({
-        message: "VPN Type created successfully!",
+        message: "VPN type created successfully!",
         type: "success",
       });
 
-      // Reset form
-      setName("");
-      setIcon(null);
-
-      // Redirect back to create-vpn page or show success
       setTimeout(() => {
-        router.push("/admin/vpn/create"); // Adjust this path to your actual create-vpn route
+        router.push("/admin/vpn/create");
       }, 1500);
-    } catch (err: any) {
+    } catch (error: any) {
       setNotification({
-        message: err.message || "An unexpected error occurred",
+        message: error.message,
         type: "error",
       });
     } finally {
@@ -69,9 +57,9 @@ export default function CreateVpnTypePage() {
   };
 
   return (
-    <div className="min-h-screen py-8 px-4">
-      <div className=" mx-auto bg-white rounded-lg p-6">
-        <h1 className="text-2xl font-bold text-gray-800 mb-6">
+    <div className="min-h-screen py-8 px-4 bg-gray-50">
+      <div className="max-w-md mx-auto">
+        <h1 className="text-3xl font-bold text-gray-800 mb-6">
           Create New VPN Type
         </h1>
 
@@ -86,51 +74,52 @@ export default function CreateVpnTypePage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Name Input */}
+        <form
+          onSubmit={handleSubmit}
+          className="bg-white p-6 rounded-lg shadow-sm space-y-4"
+        >
+          {/* Name Field */}
           <div>
-            <label
-              htmlFor="name"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              Type Name
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Type Name *
             </label>
             <input
-              id="name"
               type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="E.g. WireGuard, OpenVPN"
+              name="name"
+              required
+              placeholder="e.g., OpenVPN, WireGuard, etc."
               className="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
-          {/* Icon Upload */}
+          {/* Description Field - NEW */}
           <div>
-            <label
-              htmlFor="icon"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              Icon Image (PNG, JPG)
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Default Description
+            </label>
+            <textarea
+              name="description"
+              rows={4}
+              placeholder="Enter a default description that will be auto-populated for new configs of this type..."
+              className="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-vertical"
+            />
+            <p className="text-xs text-gray-500 mt-1">
+              This description will be automatically used for new VPN configs of
+              this type (users can still edit it)
+            </p>
+          </div>
+
+          {/* Icon Field */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Icon (Optional)
             </label>
             <input
-              id="icon"
               type="file"
+              name="icon"
               accept="image/*"
-              onChange={(e) => setIcon(e.target.files?.[0] || null)}
               className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-blue-500 file:text-white hover:file:bg-blue-600 rounded-md"
             />
-
-            {/* Icon Preview */}
-            {icon && (
-              <div className="mt-2">
-                <img
-                  src={URL.createObjectURL(icon)}
-                  alt="Preview"
-                  className="w-16 h-16 object-cover rounded-md border"
-                />
-              </div>
-            )}
           </div>
 
           {/* Submit Button */}
@@ -141,7 +130,7 @@ export default function CreateVpnTypePage() {
               loading ? "opacity-70 cursor-not-allowed" : ""
             }`}
           >
-            {loading ? "Creating..." : "Create Type"}
+            {loading ? "Creating..." : "Create VPN Type"}
           </button>
         </form>
       </div>

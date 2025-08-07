@@ -13,9 +13,14 @@ export default function CreateVpnPage() {
     type: "success" | "error";
   } | null>(null);
 
-  // Existing types
+  // Updated VPN types to include description
   const [vpnTypes, setVpnTypes] = useState<
-    Array<{ id: string; name: string; icon_url: string | null }>
+    Array<{
+      id: string;
+      name: string;
+      icon_url: string | null;
+      description?: string; // Add description field
+    }>
   >([]);
 
   // Form state - updated to include description
@@ -59,7 +64,13 @@ export default function CreateVpnPage() {
         setVpnTypes(data);
 
         if (data.length > 0) {
-          setConfigs((prev) => prev.map((c) => ({ ...c, typeId: data[0].id })));
+          setConfigs((prev) =>
+            prev.map((c) => ({
+              ...c,
+              typeId: data[0].id,
+              description: data[0].description || "", // Set initial description from first type
+            }))
+          );
         }
       } catch (err: any) {
         setNotification({
@@ -75,12 +86,14 @@ export default function CreateVpnPage() {
   // Add more config rows
   const addConfigRow = () => {
     if (configs.length >= MAX_VPNS) return;
+
+    const firstType = vpnTypes[0];
     setConfigs((prev) => [
       ...prev,
       {
         file: null,
-        typeId: vpnTypes[0]?.id || null,
-        description: "", // Initialize with empty description
+        typeId: firstType?.id || null,
+        description: firstType?.description || "", // Auto-populate with first type's description
       },
     ]);
   };
@@ -98,6 +111,23 @@ export default function CreateVpnPage() {
   ) => {
     setConfigs((prev) =>
       prev.map((row, i) => (i === index ? { ...row, [field]: value } : row))
+    );
+  };
+
+  // Handle type selection change - AUTO-POPULATE DESCRIPTION
+  const handleTypeChange = (index: number, typeId: string) => {
+    const selectedType = vpnTypes.find((type) => type.id === typeId);
+
+    setConfigs((prev) =>
+      prev.map((row, i) =>
+        i === index
+          ? {
+              ...row,
+              typeId: typeId,
+              description: selectedType?.description || "", // Auto-populate description
+            }
+          : row
+      )
     );
   };
 
@@ -158,6 +188,7 @@ export default function CreateVpnPage() {
       setLoading(false);
     }
   };
+
   console.log(vpnTypes);
 
   return (
@@ -199,9 +230,7 @@ export default function CreateVpnPage() {
               </label>
               <select
                 value={config.typeId || ""}
-                onChange={(e) =>
-                  handleInputChange(index, "typeId", e.target.value)
-                }
+                onChange={(e) => handleTypeChange(index, e.target.value)} // Use new handler
                 className="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 {vpnTypes.map((type) => (
@@ -212,20 +241,30 @@ export default function CreateVpnPage() {
               </select>
             </div>
 
-            {/* Description Field - NEW */}
+            {/* Description Field - NOW AUTO-POPULATED */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Description (Optional)
+                Description
+                <span className="text-xs text-blue-600 ml-1">
+                  (Auto-populated from type, editable)
+                </span>
               </label>
               <textarea
                 value={config.description}
                 onChange={(e) =>
                   handleInputChange(index, "description", e.target.value)
                 }
-                placeholder="Enter a description for this VPN config..."
+                placeholder="Description will be auto-populated when you select a type..."
                 rows={3}
                 className="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-vertical"
               />
+              {/* Show which type's description is being used */}
+              {config.typeId && (
+                <p className="text-xs text-gray-500 mt-1">
+                  Using description from:{" "}
+                  {vpnTypes.find((t) => t.id === config.typeId)?.name}
+                </p>
+              )}
             </div>
 
             {/* Config File Upload */}
