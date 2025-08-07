@@ -1,138 +1,228 @@
-// Example Create Type Form Component (you'll need to add this to your existing create type page)
-
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
 import Cookies from "js-cookie";
 
-export default function CreateVpnTypePage() {
-  const [loading, setLoading] = useState(false);
+interface VpnType {
+  id: string;
+  name: string;
+  description?: string;
+  icon_url?: string;
+  created_at: string;
+}
+
+export default function VpnTypesList() {
+  const [vpnTypes, setVpnTypes] = useState<VpnType[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [deleteLoading, setDeleteLoading] = useState<string | null>(null);
   const [notification, setNotification] = useState<{
     message: string;
     type: "success" | "error";
   } | null>(null);
 
-  const router = useRouter();
+  // Fetch VPN types
+  useEffect(() => {
+    const fetchTypes = async () => {
+      try {
+        setLoading(true);
+        const accessToken = Cookies.get("token");
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setNotification(null);
+        if (!accessToken) {
+          throw new Error("Access token not found in cookies");
+        }
 
-    const formData = new FormData(e.target as HTMLFormElement);
-    const token = Cookies.get("token");
+        const res = await fetch("/api/vpn/types", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+
+        if (!res.ok) throw new Error("Failed to fetch types");
+
+        const data = await res.json();
+        setVpnTypes(data);
+      } catch (err: any) {
+        setNotification({
+          message: err.message || "Failed to load types",
+          type: "error",
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTypes();
+  }, []);
+
+  // Delete VPN type
+  const handleDelete = async (id: string, name: string) => {
+    if (
+      !confirm(
+        `Are you sure you want to delete "${name}"? This will also delete all associated VPN configurations.`
+      )
+    ) {
+      return;
+    }
 
     try {
-      const res = await fetch("/api/vpn/types", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: formData,
-      });
+      setDeleteLoading(id);
+      const accessToken = Cookies.get("token");
 
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to create VPN type");
+      if (!accessToken) {
+        throw new Error("Access token not found in cookies");
       }
 
+      const res = await fetch(`/api/vpn/types?id=${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.error || "Failed to delete VPN type");
+      }
+
+      // Remove from local state
+      setVpnTypes((prev) => prev.filter((type) => type.id !== id));
+
       setNotification({
-        message: "VPN type created successfully!",
+        message: "VPN type deleted successfully!",
         type: "success",
       });
 
-      setTimeout(() => {
-        router.push("/admin/vpn/create");
-      }, 1500);
-    } catch (error: any) {
+      // Clear notification after 3 seconds
+      setTimeout(() => setNotification(null), 3000);
+    } catch (err: any) {
       setNotification({
-        message: error.message,
+        message: err.message || "Failed to delete VPN type",
         type: "error",
       });
+
+      // Clear error notification after 5 seconds
+      setTimeout(() => setNotification(null), 5000);
     } finally {
-      setLoading(false);
+      setDeleteLoading(null);
     }
   };
 
+  if (loading) {
+    return (
+      <div className="min-h-screen py-8 px-4 bg-gray-50">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center py-12">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+            <p className="mt-4 text-gray-600">Loading VPN types...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen py-8 px-4 bg-gray-50">
-      <div className="max-w-md mx-auto">
-        <h1 className="text-3xl font-bold text-gray-800 mb-6">
-          Create New VPN Type
-        </h1>
+      <div className="max-w-4xl mx-auto">
+        <div className="flex justify-between items-center mb-6">
+          <h1 className="text-3xl font-bold text-gray-800">VPN Types</h1>
+          <button
+            onClick={() => (window.location.href = "/admin/vpn/types/create")}
+            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-200"
+          >
+            Create New Type
+          </button>
+        </div>
 
         {/* Notification */}
         {notification && (
           <div
-            className={`mb-6 p-3 rounded ${
-              notification.type === "success" ? "bg-green-500" : "bg-red-500"
-            } text-white`}
+            className={`mb-6 p-4 rounded-lg ${
+              notification.type === "success"
+                ? "bg-green-100 border border-green-400 text-green-700"
+                : "bg-red-100 border border-red-400 text-red-700"
+            }`}
           >
-            {notification.message}
+            <div className="flex justify-between items-center">
+              <span>{notification.message}</span>
+              <button
+                onClick={() => setNotification(null)}
+                className="ml-4 text-lg font-semibold hover:opacity-70"
+              >
+                ×
+              </button>
+            </div>
           </div>
         )}
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white p-6 rounded-lg shadow-sm space-y-4"
-        >
-          {/* Name Field */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Type Name *
-            </label>
-            <input
-              type="text"
-              name="name"
-              required
-              placeholder="e.g., OpenVPN, WireGuard, etc."
-              className="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+        {vpnTypes.length === 0 ? (
+          <div className="bg-white rounded-lg shadow-sm p-8 text-center">
+            <p className="text-gray-600 mb-4">No VPN types found.</p>
+            <button
+              onClick={() => (window.location.href = "/admin/vpn/types/create")}
+              className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-200"
+            >
+              Create Your First Type
+            </button>
           </div>
+        ) : (
+          <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
+              {vpnTypes.map((type) => (
+                <div
+                  key={type.id}
+                  className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition duration-200"
+                >
+                  {/* Icon and Name */}
+                  <div className="flex items-center mb-3">
+                    {type.icon_url ? (
+                      <img
+                        src={type.icon_url}
+                        alt={`${type.name} icon`}
+                        className="w-8 h-8 rounded mr-3 object-cover"
+                      />
+                    ) : (
+                      <div className="w-8 h-8 bg-gray-300 rounded mr-3 flex items-center justify-center">
+                        <span className="text-gray-600 text-xs font-bold">
+                          {type.name.charAt(0).toUpperCase()}
+                        </span>
+                      </div>
+                    )}
+                    <h3 className="font-semibold text-gray-800 truncate">
+                      {type.name}
+                    </h3>
+                  </div>
 
-          {/* Description Field - NEW */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Default Description
-            </label>
-            <textarea
-              name="description"
-              rows={4}
-              placeholder="Enter a default description that will be auto-populated for new configs of this type..."
-              className="w-full border border-gray-300 px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-vertical"
-            />
-            <p className="text-xs text-gray-500 mt-1">
-              This description will be automatically used for new VPN configs of
-              this type (users can still edit it)
-            </p>
+                  {/* Description */}
+                  {type.description && (
+                    <p className="text-sm text-gray-600 mb-4 line-clamp-3">
+                      {type.description}
+                    </p>
+                  )}
+
+                  {/* Created Date */}
+                  <p className="text-xs text-gray-500 mb-4">
+                    Created: {new Date(type.created_at).toLocaleDateString()}
+                  </p>
+
+                  {/* Actions */}
+                  <div className="flex space-x-2">
+                    <button
+                      onClick={() => handleDelete(type.id, type.name)}
+                      disabled={deleteLoading === type.id}
+                      className={`flex-1 bg-red-100 text-red-700 px-3 py-2 rounded text-sm font-medium hover:bg-red-200 transition duration-200 ${
+                        deleteLoading === type.id
+                          ? "opacity-50 cursor-not-allowed"
+                          : ""
+                      }`}
+                    >
+                      {deleteLoading === type.id ? "Deleting..." : "Delete"}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-
-          {/* Icon Field */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Icon (Optional)
-            </label>
-            <input
-              type="file"
-              name="icon"
-              accept="image/*"
-              className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-blue-500 file:text-white hover:file:bg-blue-600 rounded-md"
-            />
-          </div>
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            disabled={loading}
-            className={`w-full bg-blue-600 text-white px-4 py-3 rounded-md transition duration-200 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-              loading ? "opacity-70 cursor-not-allowed" : ""
-            }`}
-          >
-            {loading ? "Creating..." : "Create VPN Type"}
-          </button>
-        </form>
+        )}
       </div>
     </div>
   );
