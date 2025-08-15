@@ -77,7 +77,7 @@ export const getVpnIconComponent = (vpnName: string) => {
       return <PIAIcon />;
     case "protonvpn":
       return <ProtonVpnIcon />;
-    case "npv tunnel":
+    case "npv":
       return <NpvTunnelIcon />;
     case "invizible pro: tor & firewall":
       return <InvizibleProIcon />;
