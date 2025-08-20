@@ -37,22 +37,39 @@ A VPN is a powerful tool for unlocking the full potential of streaming services.
 
 export default function VpnForStreaming() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-blue-100 text-gray-800 px-4 py-8">
-      <div className="max-w-3xl mx-auto">
-        <h1 className="text-3xl font-bold mb-4 text-center">
-          How to Use a VPN for Streaming: Step-by-Step Guide
-        </h1>
-        <img
-          src="/vpn-icons/surfshark.jpg"
-          alt="VPN for Streaming"
-          className="w-full h-64 object-cover rounded-lg mb-6 shadow"
-        />
-        <article className="prose prose-lg max-w-none mb-8">
-          {articleText
-            .split("\n")
-            .map((para, idx) => (para.trim() ? <p key={idx}>{para}</p> : null))}
-        </article>
-        {/* <div className="flex justify-center">
+    <>
+      <script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8029502788802846"
+        crossOrigin="anonymous"
+      ></script>
+      <ins
+        className="adsbygoogle"
+        style={{ display: "block" }}
+        data-ad-client="ca-pub-8029502788802846"
+        data-ad-slot="9947981430"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      ></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      <main className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-blue-100 text-gray-800 px-4 py-8">
+        <div className="max-w-3xl mx-auto">
+          <h1 className="text-3xl font-bold mb-4 text-center">
+            How to Use a VPN for Streaming: Step-by-Step Guide
+          </h1>
+          <img
+            src="/vpn-icons/surfshark.jpg"
+            alt="VPN for Streaming"
+            className="w-full h-64 object-cover rounded-lg mb-6 shadow"
+          />
+          <article className="prose prose-lg max-w-none mb-8">
+            {articleText
+              .split("\n")
+              .map((para, idx) =>
+                para.trim() ? <p key={idx}>{para}</p> : null
+              )}
+          </article>
+          {/* <div className="flex justify-center">
           <a
             href="/articles/vpn-for-streaming.pdf"
             download
@@ -61,7 +78,8 @@ export default function VpnForStreaming() {
             Download This Article (PDF)
           </a>
         </div> */}
-      </div>
-    </main>
+        </div>
+      </main>
+    </>
   );
 }

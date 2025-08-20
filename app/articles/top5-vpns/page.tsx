@@ -26,22 +26,39 @@ Choosing the right VPN for streaming and privacy depends on your needs and prefe
 
 export default function Top5Vpns() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-blue-100 text-gray-800 px-4 py-8">
-      <div className="max-w-3xl mx-auto">
-        <h1 className="text-3xl font-bold mb-4 text-center">
-          Top 5 VPNs for Streaming and Privacy
-        </h1>
-        <img
-          src="/articles/top5-vpns.jpg"
-          alt="Top 5 VPNs"
-          className="w-full h-64 object-cover rounded-lg mb-6 shadow"
-        />
-        <article className="prose prose-lg max-w-none mb-8">
-          {articleText
-            .split("\n")
-            .map((para, idx) => (para.trim() ? <p key={idx}>{para}</p> : null))}
-        </article>
-        {/* <div className="flex justify-center">
+    <>
+      <script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8029502788802846"
+        crossOrigin="anonymous"
+      ></script>
+      <ins
+        className="adsbygoogle"
+        style={{ display: "block" }}
+        data-ad-client="ca-pub-8029502788802846"
+        data-ad-slot="9947981430"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      ></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      <main className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-blue-100 text-gray-800 px-4 py-8">
+        <div className="max-w-3xl mx-auto">
+          <h1 className="text-3xl font-bold mb-4 text-center">
+            Top 5 VPNs for Streaming and Privacy
+          </h1>
+          <img
+            src="/articles/top5-vpns.jpg"
+            alt="Top 5 VPNs"
+            className="w-full h-64 object-cover rounded-lg mb-6 shadow"
+          />
+          <article className="prose prose-lg max-w-none mb-8">
+            {articleText
+              .split("\n")
+              .map((para, idx) =>
+                para.trim() ? <p key={idx}>{para}</p> : null
+              )}
+          </article>
+          {/* <div className="flex justify-center">
           <a
             href="/articles/top5-vpns.pdf"
             download
@@ -50,7 +67,8 @@ export default function Top5Vpns() {
             Download This Article (PDF)
           </a>
         </div> */}
-      </div>
-    </main>
+        </div>
+      </main>
+    </>
   );
 }
