@@ -5,7 +5,6 @@ export interface VpnType {
   createdAt: Date;
   configs?: VpnConfig[];
 }
-
 export interface VpnConfig {
   id: string;
   filename: string;
@@ -13,4 +12,13 @@ export interface VpnConfig {
   typeId: string;
   type?: VpnType;
   createdAt: Date;
+  type_name: string; // ← Add this
+  description?: string; // Also likely missing
+}
+
+export interface ScheduledVpnConfig extends VpnConfig {
+  is_available: boolean;
+  time_until_release: number;
+  release_time: string;
+  scheduled_release_time?: string;
 }
