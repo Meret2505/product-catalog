@@ -109,7 +109,6 @@ export default function CartPage() {
                             <Plus className="w-4 h-4" />
                           </button>
                         </div>
-
                         <button
                           onClick={() => removeFromCart(item.product.id)}
                           className="text-red-600 hover:text-red-700 hover:bg-red-50 p-2 rounded-lg transition-colors"
